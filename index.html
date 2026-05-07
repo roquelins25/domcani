@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DomCani Pet Shop · Banho, tosa e cuidado em DomCani</title>
+<meta name="description" content="Mais que estética pet: cuidado, conforto e confiança. Banho, tosa e atendimento especializado há mais de 20 anos. Agende pelo WhatsApp." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'dom-purple': '#54255B',
+          'dom-cream':  '#F5D2AF',
+          'dom-gray':   '#A3B2BD',
+          'dom-graydk': '#7d8c97',
+        },
+        fontFamily: {
+          display: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
+          body:    ['Inter', 'system-ui', 'sans-serif'],
+        },
+        letterSpacing: { tightx: '-0.02em', tighter2: '-0.03em' },
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, sans-serif; background:#fff; color:#1a1a1a; }
+  .font-display { font-family: "Inter Tight", Inter, system-ui, sans-serif; letter-spacing:-0.02em; }
+  /* sticky header backdrop */
+  #site-header.scrolled { background: rgba(163,178,189,0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  /* CTA hover */
+  .btn-hover { transition: transform 200ms ease, box-shadow 200ms ease; }
+  .btn-hover:hover { transform: scale(1.05); }
+  /* card lift */
+  .card-lift { transition: transform 200ms ease, box-shadow 200ms ease; }
+  .card-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(84,37,91,0.12); }
+  /* gallery hover */
+  .gal { transition: transform 250ms ease; }
+  .gal:hover { transform: scale(1.04); z-index: 1; }
+  /* carousel */
+  .carousel-track { display:flex; transition: transform 600ms cubic-bezier(.22,.61,.36,1); }
+  .carousel-slide { flex: 0 0 100%; }
+  /* faq details marker */
+  details summary::-webkit-details-marker { display:none; }
+  details summary { list-style: none; cursor: pointer; }
+  details[open] .faq-plus { transform: rotate(45deg); }
+  .faq-plus { transition: transform 200ms ease; }
+  details > div { animation: faq-in 220ms ease both; }
+  @keyframes faq-in { from { opacity:0; transform:translateY(-4px);} to { opacity:1; transform:none;} }
+</style>
+</head>
+<body class="font-body antialiased">
+
+<!-- ───────────── HEADER (sticky) ───────────── -->
+<header id="site-header" class="sticky top-0 z-50 bg-dom-gray border-b border-white/20 transition-colors duration-200">
+  <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2">
+      <img src="assets/domcani-logo.png" alt="DomCani" class="h-9 w-9 rounded-full" />
+      <span class="font-display font-bold text-dom-purple text-xl tracking-tightx">DomCani</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm text-dom-purple/80">
+      <a href="#servicos"     class="hover:text-dom-purple">Serviços</a>
+      <a href="#sobre"        class="hover:text-dom-purple">Sobre</a>
+      <a href="#depoimentos"  class="hover:text-dom-purple">Depoimentos</a>
+      <a href="#localizacao"  class="hover:text-dom-purple">Onde estamos</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <span class="hidden sm:inline text-xs text-dom-purple/70">Seg–Sáb 8h–19h</span>
+      <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Quero%20agendar" target="_blank" rel="noopener"
+         class="btn-hover inline-flex items-center gap-2 bg-[#25D366] text-[#0a3d1f] font-semibold text-sm px-4 py-2 rounded-full">
+         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4h.01c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.5h-.01a9.6 9.6 0 0 1-4.9-1.3l-.4-.2-3.8 1 1-3.7-.2-.4a9.6 9.6 0 0 1-1.5-5.1c0-5.3 4.3-9.6 9.6-9.6 2.6 0 5 1 6.8 2.8a9.6 9.6 0 0 1 2.8 6.8c0 5.3-4.3 9.7-9.4 9.7zm5.3-7.2c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.2 0 1.3.9 2.6 1.1 2.7.1.2 1.9 2.9 4.6 4 .6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.1-1.3-.1-.2-.3-.2-.6-.4z"/></svg>
+         Agendar
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ───────────── HERO ───────────── -->
+<section class="bg-dom-gray relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center min-h-[80vh]">
+    <div>
+      <h1 class="font-display font-semibold text-dom-purple tracking-tighter2 leading-[0.98] text-5xl md:text-7xl text-balance">
+        Atendimento rápido. Cuidado que seu pet sente.
+      </h1>
+      <p class="mt-6 max-w-lg text-base md:text-lg text-dom-purple/75 leading-relaxed">
+        Banho, tosa e atendimento especializado para deixar seu pet confortável, limpo e bem cuidado.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Quero%20agendar" target="_blank" rel="noopener"
+           class="btn-hover inline-flex items-center gap-2 bg-dom-purple text-dom-cream font-semibold text-base px-8 py-4 rounded-full shadow-lg shadow-dom-purple/20">
+          Agendar pelo WhatsApp
+          <span aria-hidden="true">→</span>
+        </a>
+        <span class="text-xs text-dom-purple/70">Resposta em até 10 min</span>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-dom-purple/80">
+        <li class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" class="text-dom-purple"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 111.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"/></svg>+20 anos de experiência</li>
+        <li class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" class="text-dom-purple"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 111.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"/></svg>Especialistas certificados</li>
+        <li class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" class="text-dom-purple"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 111.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"/></svg>Ambiente seguro e confortável</li>
+      </ul>
+    </div>
+
+    <!-- HERO CAROUSEL -->
+    <div class="relative">
+      <div id="hero-carousel" class="relative rounded-3xl overflow-hidden shadow-2xl shadow-dom-purple/15 rotate-1">
+        <div class="carousel-track" data-track>
+          <div class="carousel-slide aspect-[4/5] bg-dom-graydk"><img src="assets/carousel-1.jpg" loading="lazy" alt="Cachorro e gato felizes" class="w-full h-full object-cover" /></div>
+          <div class="carousel-slide aspect-[4/5] bg-dom-graydk"><img src="assets/carousel-2.jpg" loading="lazy" alt="Pet relaxando no banho" class="w-full h-full object-cover" /></div>
+          <div class="carousel-slide aspect-[4/5] bg-dom-graydk"><img src="assets/carousel-3.jpg" loading="lazy" alt="Pet enrolado na toalha" class="w-full h-full object-cover" /></div>
+          <div class="carousel-slide aspect-[4/5] bg-dom-graydk"><img src="assets/carousel-4.jpg" loading="lazy" alt="Pet curioso após banho" class="w-full h-full object-cover" /></div>
+        </div>
+        <button data-prev aria-label="Anterior" class="absolute top-1/2 left-3 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-dom-purple text-xl font-bold flex items-center justify-center shadow">‹</button>
+        <button data-next aria-label="Próxima"  class="absolute top-1/2 right-3 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-dom-purple text-xl font-bold flex items-center justify-center shadow">›</button>
+        <div data-dots class="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── BENEFÍCIOS ───────────── -->
+<section class="bg-dom-cream py-20 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-6">
+    <article class="card-lift bg-white rounded-2xl p-6 border border-dom-cream shadow-sm">
+      <div class="w-12 h-12 rounded-full bg-dom-cream flex items-center justify-center text-dom-purple"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V6l8-3z"/></svg></div>
+      <h3 class="font-display font-semibold text-lg mt-4">Ambiente seguro e confortável</h3>
+      <p class="mt-2 text-sm text-zinc-600 leading-relaxed">Espaço climatizado e tranquilo para deixar seu pet relaxado em cada visita.</p>
+    </article>
+    <article class="card-lift bg-white rounded-2xl p-6 border border-dom-cream shadow-sm">
+      <div class="w-12 h-12 rounded-full bg-dom-cream flex items-center justify-center text-dom-purple"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
+      <h3 class="font-display font-semibold text-lg mt-4">Atendimento rápido e certificado</h3>
+      <p class="mt-2 text-sm text-zinc-600 leading-relaxed">Profissionais experientes que cuidam do seu pet com técnica e carinho.</p>
+    </article>
+    <article class="card-lift bg-white rounded-2xl p-6 border border-dom-cream shadow-sm">
+      <div class="w-12 h-12 rounded-full bg-dom-cream flex items-center justify-center text-dom-purple"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 11-3-6.2L21 4l-1 4-4 1"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3 class="font-display font-semibold text-lg mt-4">Agendamento simples no WhatsApp</h3>
+      <p class="mt-2 text-sm text-zinc-600 leading-relaxed">Marque, confirme e remarque pelo WhatsApp — sem ligações nem espera.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────── SERVIÇOS ───────────── -->
+<section id="servicos" class="bg-dom-gray py-20 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="font-display font-semibold text-dom-purple text-4xl md:text-5xl tracking-tighter2 leading-[1.0]">Nossos serviços</h2>
+      <p class="mt-3 text-dom-purple/70">Preço fixo e duração aproximada. Toque em <strong>Agendar</strong> para ir direto ao WhatsApp com a mensagem pronta.</p>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-3 gap-5">
+      <article class="card-lift bg-dom-cream rounded-2xl p-6 flex flex-col">
+        <h3 class="font-display font-semibold text-xl">Banho</h3>
+        <p class="mt-1 text-xs uppercase tracking-wider text-zinc-600">40 min</p>
+        <p class="mt-1 text-sm text-zinc-700 leading-relaxed">Higienização completa com produtos adequados para a pelagem do seu pet.</p>
+        <p class="mt-4 font-display font-bold text-3xl text-dom-purple">R$ 45</p>
+        <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Quero%20agendar%20Banho." target="_blank" rel="noopener" class="btn-hover mt-5 text-center text-sm font-semibold py-2.5 rounded-full bg-dom-purple text-dom-cream">Agendar →</a>
+      </article>
+
+      <article class="card-lift bg-dom-cream rounded-2xl p-6 flex flex-col">
+        <h3 class="font-display font-semibold text-xl">Banho + Tosa</h3>
+        <p class="mt-1 text-xs uppercase tracking-wider text-zinc-600">50 min</p>
+        <p class="mt-1 text-sm text-zinc-700 leading-relaxed">Banho completo com tosa do estilo da sua escolha — higiênica, padrão ou bebê.</p>
+        <p class="mt-4 font-display font-bold text-3xl text-dom-purple">R$ 65</p>
+        <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Quero%20agendar%20Banho%20%2B%20Tosa." target="_blank" rel="noopener" class="btn-hover mt-5 text-center text-sm font-semibold py-2.5 rounded-full bg-dom-purple text-dom-cream">Agendar →</a>
+      </article>
+
+      <article class="card-lift bg-dom-cream rounded-2xl p-6 flex flex-col">
+        <h3 class="font-display font-semibold text-xl">Tosa Higiênica</h3>
+        <p class="mt-1 text-xs uppercase tracking-wider text-zinc-600">30 min</p>
+        <p class="mt-1 text-sm text-zinc-700 leading-relaxed">Aparagem das áreas íntimas, patas e barriga. Ideal entre banhos completos.</p>
+        <p class="mt-4 font-display font-bold text-3xl text-dom-purple">R$ 35</p>
+        <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Quero%20agendar%20Tosa%20Higi%C3%AAnica." target="_blank" rel="noopener" class="btn-hover mt-5 text-center text-sm font-semibold py-2.5 rounded-full bg-dom-purple text-dom-cream">Agendar →</a>
+      </article>
+
+      <article class="card-lift bg-dom-cream rounded-2xl p-6 flex flex-col">
+        <h3 class="font-display font-semibold text-xl">Hidratação</h3>
+        <p class="mt-1 text-xs uppercase tracking-wider text-zinc-600">45 min</p>
+        <p class="mt-1 text-sm text-zinc-700 leading-relaxed">Tratamento que devolve maciez e brilho à pelagem, principalmente em pets de pelo longo.</p>
+        <p class="mt-4 font-display font-bold text-3xl text-dom-purple">R$ 55</p>
+        <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Quero%20agendar%20Hidrata%C3%A7%C3%A3o." target="_blank" rel="noopener" class="btn-hover mt-5 text-center text-sm font-semibold py-2.5 rounded-full bg-dom-purple text-dom-cream">Agendar →</a>
+      </article>
+
+      <article class="card-lift bg-dom-cream rounded-2xl p-6 flex flex-col">
+        <h3 class="font-display font-semibold text-xl">Corte de Unhas</h3>
+        <p class="mt-1 text-xs uppercase tracking-wider text-zinc-600">15 min</p>
+        <p class="mt-1 text-sm text-zinc-700 leading-relaxed">Corte rápido e seguro, evitando desconforto e problemas nas patas.</p>
+        <p class="mt-4 font-display font-bold text-3xl text-dom-purple">R$ 20</p>
+        <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Quero%20agendar%20Corte%20de%20Unhas." target="_blank" rel="noopener" class="btn-hover mt-5 text-center text-sm font-semibold py-2.5 rounded-full bg-dom-purple text-dom-cream">Agendar →</a>
+      </article>
+
+      <article class="card-lift bg-dom-cream rounded-2xl p-6 flex flex-col">
+        <h3 class="font-display font-semibold text-xl">Limpeza de Ouvidos</h3>
+        <p class="mt-1 text-xs uppercase tracking-wider text-zinc-600">15 min</p>
+        <p class="mt-1 text-sm text-zinc-700 leading-relaxed">Higienização suave do canal auditivo, prevenindo otites e mau cheiro.</p>
+        <p class="mt-4 font-display font-bold text-3xl text-dom-purple">R$ 25</p>
+        <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Quero%20agendar%20Limpeza%20de%20Ouvidos." target="_blank" rel="noopener" class="btn-hover mt-5 text-center text-sm font-semibold py-2.5 rounded-full bg-dom-purple text-dom-cream">Agendar →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── SOBRE ───────────── -->
+<section id="sobre" class="bg-dom-cream py-20 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+    <img src="assets/carousel-2.jpg" loading="lazy" alt="Espaço da DomCani" class="rounded-3xl w-full aspect-[4/3] object-cover shadow-lg" />
+    <div>
+      <p class="text-xs font-semibold tracking-[0.2em] uppercase text-dom-purple/70">Sobre a DomCani</p>
+      <h2 class="mt-2 font-display font-semibold text-3xl md:text-5xl tracking-tighter2 leading-[1.0] text-zinc-900 text-balance">
+        Mais de 20 anos cuidando de quem você ama
+      </h2>
+      <p class="mt-5 text-zinc-700 leading-relaxed">
+        Ambiente climatizado, equipe especializada e atendimento humanizado: cada pet tem seu tempo, e a gente respeita.
+      </p>
+      <p class="mt-3 text-zinc-700 leading-relaxed">
+        São mais de 150 pets atendidos regularmente todo mês — muitos deles tutorados há anos pelas mesmas famílias que confiaram na DomCani desde o primeiro banho.
+      </p>
+      <p class="mt-3 text-zinc-700 leading-relaxed">
+        Aqui não tem pressa nem aperto. Tem cuidado, conforto e confiança.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── PROVA SOCIAL ───────────── -->
+<section id="depoimentos" class="bg-dom-gray py-20 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-3xl mx-auto">
+      <h2 class="font-display font-semibold text-dom-purple text-4xl md:text-5xl tracking-tighter2 leading-[1.0] text-balance">
+        4.9 ★ no Google · 150+ pets atendidos regularmente
+      </h2>
+      <p class="mt-4 text-dom-purple/70">Histórias reais de tutores que confiaram à DomCani o cuidado de quem amam.</p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <article class="bg-dom-cream rounded-2xl p-6">
+        <div class="text-amber-500 text-sm">★★★★★</div>
+        <p class="mt-3 text-zinc-800 leading-relaxed">"Levei minha cachorrinha tímida e ela saiu confortável. Já são 3 anos vindo aqui — equipe atenciosa demais."</p>
+        <div class="mt-5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-dom-graydk/30 border border-dom-graydk/40"></div>
+          <div>
+            <div class="text-sm font-semibold">Mariana &amp; Lola</div>
+            <div class="text-xs text-zinc-600">Cliente há 3 anos</div>
+          </div>
+        </div>
+      </article>
+      <article class="bg-dom-cream rounded-2xl p-6">
+        <div class="text-amber-500 text-sm">★★★★★</div>
+        <p class="mt-3 text-zinc-800 leading-relaxed">"O Theo adora ir. A equipe sabe lidar com pets agitados, e o resultado da tosa é sempre impecável."</p>
+        <div class="mt-5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-dom-graydk/30 border border-dom-graydk/40"></div>
+          <div>
+            <div class="text-sm font-semibold">Rafael &amp; Theo</div>
+            <div class="text-xs text-zinc-600">Cliente há 2 anos</div>
+          </div>
+        </div>
+      </article>
+      <article class="bg-dom-cream rounded-2xl p-6">
+        <div class="text-amber-500 text-sm">★★★★★</div>
+        <p class="mt-3 text-zinc-800 leading-relaxed">"Confiança total. Confirmação no WhatsApp facilita demais a rotina, e a Mel sempre volta cheirosa e calma."</p>
+        <div class="mt-5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-dom-graydk/30 border border-dom-graydk/40"></div>
+          <div>
+            <div class="text-sm font-semibold">Camila &amp; Mel</div>
+            <div class="text-xs text-zinc-600">Cliente há 5 anos</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── GALERIA ───────────── -->
+<section class="bg-dom-cream py-20 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl mb-10">
+      <h2 class="font-display font-semibold text-3xl md:text-4xl tracking-tighter2 text-zinc-900">Pets que confiaram na gente</h2>
+      <p class="mt-2 text-zinc-700">Um pouco do nosso dia a dia — sem filtro, sem pressa.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+      <img src="assets/carousel-1.jpg" loading="lazy" alt="Pet 1" class="gal rounded-2xl aspect-square object-cover w-full" />
+      <img src="assets/carousel-2.jpg" loading="lazy" alt="Pet 2" class="gal rounded-2xl aspect-[3/4] object-cover w-full row-span-2" />
+      <img src="assets/carousel-3.jpg" loading="lazy" alt="Pet 3" class="gal rounded-2xl aspect-[3/4] object-cover w-full row-span-2" />
+      <img src="assets/carousel-4.jpg" loading="lazy" alt="Pet 4" class="gal rounded-2xl aspect-square object-cover w-full" />
+      <img src="assets/carousel-1.jpg" loading="lazy" alt="Pet 5" class="gal rounded-2xl aspect-square object-cover w-full" />
+      <img src="assets/carousel-4.jpg" loading="lazy" alt="Pet 6" class="gal rounded-2xl aspect-square object-cover w-full" />
+      <img src="assets/carousel-2.jpg" loading="lazy" alt="Pet 7" class="gal rounded-2xl aspect-square object-cover w-full" />
+      <img src="assets/carousel-3.jpg" loading="lazy" alt="Pet 8" class="gal rounded-2xl aspect-square object-cover w-full" />
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── LOCALIZAÇÃO ───────────── -->
+<section id="localizacao" class="bg-dom-gray py-20 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-[1.3fr_1fr] gap-10 items-center">
+    <div class="rounded-3xl overflow-hidden shadow-lg aspect-[5/4] md:aspect-[4/3]">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.279!2d-46.6388!3d-23.5505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzAxLjgiUyA0NsKwMzgnMTkuNyJX!5e0!3m2!1spt-BR!2sbr!4v0"
+        width="100%" height="100%" style="border:0;" allowfullscreen=""
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="DomCani no mapa"></iframe>
+    </div>
+    <div>
+      <p class="text-xs font-semibold tracking-[0.2em] uppercase text-dom-purple/70">Onde estamos</p>
+      <h2 class="mt-2 font-display font-semibold text-dom-purple text-3xl md:text-4xl tracking-tighter2 leading-[1.0]">Venha nos visitar</h2>
+      <dl class="mt-6 space-y-4 text-dom-purple">
+        <div>
+          <dt class="text-xs font-semibold tracking-wider uppercase text-dom-purple/60">Endereço</dt>
+          <dd class="mt-0.5">Rua Exemplo, 123 — Bairro<br/>Cidade · CEP 00000-000</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold tracking-wider uppercase text-dom-purple/60">Horário</dt>
+          <dd class="mt-0.5">Seg–Sáb · 8h às 19h<br/>Domingo · fechado</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold tracking-wider uppercase text-dom-purple/60">Telefone</dt>
+          <dd class="mt-0.5">(00) 00000-0000</dd>
+        </div>
+      </dl>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=DomCani+Pet+Shop" target="_blank" rel="noopener"
+         class="btn-hover mt-7 inline-flex items-center gap-2 bg-dom-purple text-dom-cream font-semibold text-sm px-6 py-3 rounded-full">
+         Como chegar →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── FAQ ───────────── -->
+<section class="bg-dom-cream py-20 md:py-24">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-semibold text-3xl md:text-4xl tracking-tighter2 text-zinc-900">Perguntas frequentes</h2>
+    <div class="mt-8 divide-y divide-dom-graydk/40 border-t border-b border-dom-graydk/40">
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4">
+          <span class="font-display font-semibold text-lg text-zinc-900">Preciso agendar antes ou posso levar meu pet diretamente?</span>
+          <span class="faq-plus text-2xl text-dom-purple leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-zinc-700 leading-relaxed">Recomendamos agendamento — assim garantimos um horário tranquilo para o seu pet, sem espera. É só nos chamar no WhatsApp.</div>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4">
+          <span class="font-display font-semibold text-lg text-zinc-900">Quanto tempo dura o banho?</span>
+          <span class="faq-plus text-2xl text-dom-purple leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-zinc-700 leading-relaxed">Em média 40 minutos. Banho + tosa leva cerca de 50 minutos. Pets de pelo longo ou com nós podem precisar de um pouco mais.</div>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4">
+          <span class="font-display font-semibold text-lg text-zinc-900">Atendem pets de grande porte?</span>
+          <span class="faq-plus text-2xl text-dom-purple leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-zinc-700 leading-relaxed">Sim. Temos estrutura e equipe preparada para todos os portes — do mini ao gigante. O valor pode variar conforme o porte.</div>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4">
+          <span class="font-display font-semibold text-lg text-zinc-900">Quais formas de pagamento aceitam?</span>
+          <span class="faq-plus text-2xl text-dom-purple leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-zinc-700 leading-relaxed">Pix, dinheiro e cartão de débito/crédito. Pagamento na hora, no balcão.</div>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4">
+          <span class="font-display font-semibold text-lg text-zinc-900">Posso remarcar meu horário?</span>
+          <span class="faq-plus text-2xl text-dom-purple leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-zinc-700 leading-relaxed">Sem problemas — basta avisar com pelo menos 2h de antecedência pelo WhatsApp e a gente reorganiza a agenda.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── CTA FINAL ───────────── -->
+<section class="bg-dom-gray py-32 md:py-40">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+    <h2 class="font-display font-semibold text-dom-purple text-4xl md:text-6xl tracking-tighter2 leading-[1.0] text-balance">
+      Seu pet merece esse cuidado.
+    </h2>
+    <p class="mt-5 text-base md:text-lg text-dom-purple/75">Agende agora pelo WhatsApp e garanta o melhor atendimento para seu melhor amigo.</p>
+    <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Quero%20agendar" target="_blank" rel="noopener"
+       class="btn-hover mt-10 inline-flex items-center gap-3 bg-dom-purple text-dom-cream font-semibold text-lg px-10 py-5 rounded-full shadow-xl shadow-dom-purple/25">
+       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4h.01c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3z"/></svg>
+       Falar no WhatsApp agora →
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- ───────────── FOOTER ───────────── -->
+<footer class="bg-[#3d1d44] text-dom-cream/85">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-2 md:grid-cols-4 gap-10">
+    <div class="col-span-2 md:col-span-1">
+      <div class="flex items-center gap-2">
+        <img src="assets/domcani-logo.png" alt="DomCani" class="h-9 w-9 rounded-full" />
+        <span class="font-display font-bold text-dom-cream text-xl tracking-tightx">DomCani</span>
+      </div>
+      <p class="mt-4 text-sm text-dom-cream/70 leading-relaxed">Mais que estética pet: cuidado, conforto e confiança.</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold tracking-[0.2em] uppercase text-dom-cream/60">Serviços</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a href="#servicos" class="hover:text-white">Banho</a></li>
+        <li><a href="#servicos" class="hover:text-white">Banho + Tosa</a></li>
+        <li><a href="#servicos" class="hover:text-white">Tosa Higiênica</a></li>
+        <li><a href="#servicos" class="hover:text-white">Hidratação</a></li>
+        <li><a href="#servicos" class="hover:text-white">Corte de Unhas</a></li>
+        <li><a href="#servicos" class="hover:text-white">Limpeza de Ouvidos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-xs font-semibold tracking-[0.2em] uppercase text-dom-cream/60">Contato</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a href="https://wa.me/SEUNUMERO" class="hover:text-white">WhatsApp</a></li>
+        <li>(00) 00000-0000</li>
+        <li>contato@domcani.com.br</li>
+        <li>Rua Exemplo, 123</li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-xs font-semibold tracking-[0.2em] uppercase text-dom-cream/60">Horário</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>Segunda · 8h–19h</li>
+        <li>Terça · 8h–19h</li>
+        <li>Quarta · 8h–19h</li>
+        <li>Quinta · 8h–19h</li>
+        <li>Sexta · 8h–19h</li>
+        <li>Sábado · 8h–19h</li>
+        <li class="text-dom-cream/50">Domingo · fechado</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-xs text-dom-cream/50 flex flex-wrap items-center justify-between gap-3">
+      <span>© 2026 DomCani Pet Shop. Todos os direitos reservados.</span>
+      <span>CNPJ 00.000.000/0001-00</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Header backdrop on scroll
+(function () {
+  const h = document.getElementById('site-header');
+  const onScroll = () => h.classList.toggle('scrolled', window.scrollY > 100);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+// Hero carousel
+(function () {
+  const root = document.getElementById('hero-carousel');
+  if (!root) return;
+  const track = root.querySelector('[data-track]');
+  const slides = track.children;
+  const dotsWrap = root.querySelector('[data-dots]');
+  const prev = root.querySelector('[data-prev]');
+  const next = root.querySelector('[data-next]');
+  let idx = 0;
+  const N = slides.length;
+
+  for (let i = 0; i < N; i++) {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Foto ' + (i + 1));
+    b.className = 'h-1.5 rounded-full bg-white/70 hover:bg-white transition-all';
+    b.style.width = '6px';
+    b.addEventListener('click', () => go(i, true));
+    dotsWrap.appendChild(b);
+  }
+
+  function render() {
+    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+    [...dotsWrap.children].forEach((d, i) => {
+      d.style.width = i === idx ? '20px' : '6px';
+      d.style.background = i === idx ? '#54255B' : 'rgba(255,255,255,0.85)';
+    });
+  }
+  function go(i, manual) {
+    idx = (i + N) % N;
+    render();
+    if (manual) restart();
+  }
+  prev.addEventListener('click', () => go(idx - 1, true));
+  next.addEventListener('click', () => go(idx + 1, true));
+
+  let timer = null;
+  function start() { timer = setInterval(() => go(idx + 1), 4000); }
+  function restart() { clearInterval(timer); start(); }
+  start();
+  render();
+})();
+</script>
+
+</body>
+</html>
